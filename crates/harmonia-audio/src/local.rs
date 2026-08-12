@@ -298,8 +298,8 @@ fn audio_thread_main(
         }
 
         // Decode more samples if playing and buffer is low
-        if *is_playing.lock() {
-            if let (Some(format), Some(decoder)) = (&mut current_format, &mut current_decoder) {
+        if *is_playing.lock()
+            && let (Some(format), Some(decoder)) = (&mut current_format, &mut current_decoder) {
                 let buf_len = sample_buf_writer.lock().len();
                 // Keep ~200ms of audio buffered
                 let target_samples = (sample_rate as usize) * 2 * 200 / 1000;
@@ -336,22 +336,21 @@ fn audio_thread_main(
                     }
                 }
             }
-        }
     }
 
     drop(stream);
 }
 
-/// Open an audio file and return the format reader, decoder, and metadata.
-fn open_audio_file(
-    path: &str,
-) -> Result<(
+type OpenedAudio = (
     Box<dyn symphonia::core::formats::FormatReader>,
     Box<dyn symphonia::core::codecs::Decoder>,
     u32, // track_id
     u32, // sample_rate
     u64, // duration_ms
-)> {
+);
+
+/// Open an audio file and return the format reader, decoder, and metadata.
+fn open_audio_file(path: &str) -> Result<OpenedAudio> {
     use symphonia::core::formats::FormatOptions;
     use symphonia::core::io::MediaSourceStream;
     use symphonia::core::meta::MetadataOptions;
@@ -387,7 +386,7 @@ fn open_audio_file(
 
     // Calculate duration
     let duration_ms = if let Some(n_frames) = track.codec_params.n_frames {
-        (n_frames as u64 * 1000) / sample_rate as u64
+        (n_frames * 1000) / sample_rate as u64
     } else {
         0
     };

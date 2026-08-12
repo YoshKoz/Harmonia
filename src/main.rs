@@ -206,7 +206,7 @@ impl Harmonia {
                 }
             }
             ActiveView::Search => {
-                let search_entity = entity.clone();
+                let _search_entity = entity.clone();
                 let play_entity = entity.clone();
                 search::render_search_view(
                     &self.state.search_query,
@@ -309,7 +309,7 @@ fn main() {
     let scan_on_startup = config.library.scan_on_startup;
     let music_folders = config.library.music_folders.clone();
 
-    Application::new().run(|cx: &mut App| {
+    Application::new().run(move |cx: &mut App| {
         let bounds = Bounds::centered(None, size(px(1280.0), px(800.0)), cx);
 
         cx.open_window(

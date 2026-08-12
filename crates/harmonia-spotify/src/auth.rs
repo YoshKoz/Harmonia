@@ -9,7 +9,8 @@ const REDIRECT_URI: &str = "http://127.0.0.1:8898/callback";
 /// Manages Spotify OAuth PKCE authentication.
 pub struct SpotifyAuth {
     spotify: AuthCodePkceSpotify,
-    cache_path: PathBuf, // intentionally kept for future use
+    #[allow(dead_code)] // kept for future use
+    cache_path: PathBuf,
 }
 
 impl SpotifyAuth {

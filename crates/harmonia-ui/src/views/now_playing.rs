@@ -6,7 +6,7 @@ use crate::theme::HarmoniaTheme;
 /// Expanded now-playing view with large artwork and details.
 pub fn render_now_playing(
     track: Option<&UnifiedTrack>,
-    state: PlaybackState,
+    _state: PlaybackState,
     position_ms: u64,
     duration_ms: u64,
     theme: &HarmoniaTheme,

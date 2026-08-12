@@ -1,5 +1,4 @@
 use gpui::*;
-use gpui::prelude::FluentBuilder;
 
 use harmonia_core::models::Album;
 use crate::theme::HarmoniaTheme;

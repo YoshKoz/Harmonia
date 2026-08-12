@@ -160,7 +160,7 @@ impl SpotifyClient {
 
 fn full_track_to_info(track: &FullTrack) -> SpotifyTrackInfo {
     SpotifyTrackInfo {
-        uri: track.id.as_ref().map(|id| format!("spotify:track:{}", id.to_string())).unwrap_or_default(),
+        uri: track.id.as_ref().map(|id| format!("spotify:track:{}", id)).unwrap_or_default(),
         title: track.name.clone(),
         artist: track.artists.iter().map(|a| a.name.as_str()).collect::<Vec<_>>().join(", "),
         album: track.album.name.clone(),

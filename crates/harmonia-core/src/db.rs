@@ -117,6 +117,7 @@ impl Database {
     // ─── Track Operations ────────────────────────────────────────────
 
     /// Insert or update a local track from scanned metadata.
+    #[allow(clippy::too_many_arguments)] // mirrors the local_tracks column set
     pub fn upsert_local_track(
         &self,
         path: &str,

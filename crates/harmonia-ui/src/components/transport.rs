@@ -4,6 +4,7 @@ use crate::theme::HarmoniaTheme;
 use harmonia_core::models::{PlaybackState, UnifiedTrack};
 
 /// Render the bottom transport / now-playing bar.
+#[allow(clippy::too_many_arguments)] // render props, not a logical unit
 pub fn render_transport(
     current_track: Option<&UnifiedTrack>,
     state: PlaybackState,
